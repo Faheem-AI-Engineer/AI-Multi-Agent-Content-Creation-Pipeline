@@ -5,13 +5,40 @@ A multi-agent system built with **LangGraph** that orchestrates research, writin
 ## Architecture
 
 ```
-                    SUPERVISOR AGENT
-                 (Orchestrates workflow)
-                            │
-         ┌──────────────────┼──────────────────┐
-         ▼                  ▼                  ▼
-   RESEARCHER          WRITER            EDITOR → SEO
-   (Tavily + LLM)   (Draft from research)  (Polish)  (Keywords, meta, headings)
+┌─────────────────────────────────────────────────────────────────────────┐
+│                           LANGGRAPH PIPELINE                            │
+├─────────────────────────────────────────────────────────────────────────┤
+│                                                                         │
+│   ┌─────────────────────────────────────────────────────────────────┐   │
+│   │                     📋 SUPERVISOR AGENT                         │   │
+│   │              (Central Orchestration & Routing)                   │   │
+│   │                                                                  │   │
+│   │  • Analyzes current state                                        │   │
+│   │  • Routes to appropriate agent                                   │   │
+│   │  • Manages workflow progression                                  │   │
+│   │  • Detects completion condition                                  │   │
+│   └──────────────────────────┬──────────────────────────────────────┘   │
+│                              │                                          │
+│              ┌───────────────┼───────────────┬──────────────┐          │
+│              ▼               ▼               ▼              ▼          │
+│   ┌──────────────┐  ┌──────────────┐  ┌──────────────┐  ┌──────────┐   │
+│   │ 🔍 RESEARCH  │  │ ✍️  WRITER   │  │ ✅ EDITOR    │  │ 📊 SEO   │   │
+│   │    AGENT     │  │    AGENT     │  │    AGENT     │  │   AGENT  │   │
+│   ├──────────────┤  ├──────────────┤  ├──────────────┤  ├──────────┤   │
+│   │• Web Search  │  │• Drafting    │  │• Grammar     │  │• Keywords│   │
+│   │• Analysis    │  │• Structuring │  │• Style       │  │• Meta    │   │
+│   │• Synthesis   │  │• Formatting  │  │• Flow        │  │• Headers │   │
+│   └──────┬───────┘  └──────┬───────┘  └──────┬───────┘  └────┬─────┘   │
+│          │                 │                 │               │          │
+│          └─────────────────┴─────────────────┴───────────────┘          │
+│                              │                                          │
+│                              ▼                                          │
+│   ┌─────────────────────────────────────────────────────────────────┐   │
+│   │                      📄 FINAL OUTPUT                            │   │
+│   │         SEO-Optimized, Polished, Research-Backed Content        │   │
+│   └─────────────────────────────────────────────────────────────────┘   │
+│                                                                         │
+└─────────────────────────────────────────────────────────────────────────┘
 ```
 
 ## Quick Start
