@@ -1,0 +1,8 @@
+{
+    "dependencies": ["."],
+    "graphs": {
+      "content_pipeline": "./main.py:create_content_pipeline"
+    },
+    "env": ".env"
+  }
+  
